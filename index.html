@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="description" content="Online Examination Portal - Beautiful and Modern Quiz Platform">
+    <meta name="keywords" content="exam, quiz, online test, education">
+    <title>Online Examination Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background-color: #ffffff;
+        }
+
+        .gradient-bg {
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .admin-gradient {
+            background: #ffffff;
+        }
+
+        .card {
+            background: white;
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e5e5;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+        }
+
+        .admin-logo {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            outline: none;
+            background-color: white;
+            color: #000000;
+            font-family: inherit;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        textarea {
+            padding: 15px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #4a90e2;
+            background-color: #f5f8ff;
+        }
+
+        input::placeholder {
+            color: #ccc;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .text-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #4a90e2;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .text-link:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            min-height: 100vh;
+            background: #ffffff;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .nav-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            flex: 1;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar-actions button {
+            padding: 12px 20px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        .navbar-actions button:hover {
+            background: #2e5fa3;
+            transform: translateY(-2px);
+        }
+
+        .navbar-actions button:active {
+            transform: translateY(0);
+        }
+
+        .nav-item {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: #4a90e2;
+            color: white;
+        }
+
+        .btn-logout {
+            padding: 10px 20px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .dashboard-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #4a90e2;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .section-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .student-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .student-details {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Exam Styles */
+        .exam-container {
+            min-height: 100vh;
+            background: #ffffff;
+            padding: 20px;
+        }
+
+        .exam-card {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e5e5;
+        }
+
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #333;
+            user-select: none;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .option:hover {
+            border-color: #4a90e2;
+            background: #f5f8ff;
+        }
+
+        .option.selected {
+            border-color: #4a90e2;
+            background: #e8f1ff;
+        }
+
+        .exam-nav {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-nav {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        /* Results Styles */
+        .result-container {
+            min-height: 100vh;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 50px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .result-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+        }
+
+        .score-display {
+            font-size: 72px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+        }
+
+        .question-form {
+            display: grid;
+            gap: 15px;
+        }
+
+        .option-input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .option-input {
+            flex: 1;
+        }
+
+        .correct-btn {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .correct-btn.active {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+
+        .question-list-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .edit-btn {
+            padding: 8px 15px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            padding: 8px 15px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .option-display {
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .option-display.correct {
+            background: #d1fae5;
+            font-weight: 600;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #999;
+        }
+
+        .grades-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .grades-table th,
+        .grades-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .grades-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .grade-excellent {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .grade-good {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .grade-fair {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .grade-poor {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .settings-form {
+            max-width: 600px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .save-btn {
+            padding: 12px 30px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .today-stats {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+
+        .today-stats .stat-number {
+            color: white;
+        }
+
+        .today-stats .stat-label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ==========================
+           MOBILE RESPONSIVE STYLES
+           ========================== */
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 30px 20px;
+                max-width: 100%;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            p {
+                font-size: 14px;
+            }
+
+            .input-group {
+                margin-bottom: 16px;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            input[type="tel"],
+            input[type="password"],
+            input[type="number"],
+            textarea {
+                padding: 12px 12px 12px 40px;
+                font-size: 16px;
+            }
+
+            .input-icon {
+                left: 12px;
+            }
+
+            .password-toggle {
+                right: 12px;
+            }
+
+            .btn {
+                padding: 12px;
+                font-size: 15px;
+            }
+
+            /* Dashboard Mobile */
+            .navbar {
+                flex-direction: row;
+                gap: 12px;
+                padding: 12px;
+                justify-content: space-between;
+            }
+
+            .nav-title {
+                font-size: 18px;
+                width: auto;
+                flex: 0 1 auto;
+            }
+
+            .nav-menu {
+                flex-direction: row;
+                gap: 8px;
+                width: auto;
+                display: none;
+            }
+
+            .nav-item {
+                padding: 10px 12px;
+                text-align: center;
+                font-size: 13px;
+                min-height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .navbar-actions {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .navbar-actions button {
+                padding: 10px 14px;
+                font-size: 13px;
+                min-height: 40px;
+            }
+
+            .dashboard-content {
+                padding: 15px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .stat-card {
+                padding: 20px;
+            }
+
+            .stat-number {
+                font-size: 28px;
+            }
+
+            .section-card {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .grades-table {
+                font-size: 13px;
+                width: 100%;
+                overflow-x: auto;
+                display: block;
+            }
+
+            .grades-table thead,
+            .grades-table tbody,
+            .grades-table th,
+            .grades-table td {
+                display: block;
+            }
+
+            .grades-table th {
+                display: none;
+            }
+
+            .grades-table tr {
+                margin-bottom: 15px;
+                border: 1px solid #e0e0e0;
+                border-radius: 8px;
+                padding: 10px;
+            }
+
+            .grades-table td {
+                padding: 8px 0;
+                text-align: right;
+                border: none;
+            }
+
+            .grades-table td:before {
+                content: attr(data-label);
+                float: left;
+                font-weight: bold;
+                color: #333;
+            }
+
+            /* Form Mobile */
+            .option-input-group {
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .correct-btn {
+                min-width: 44px;
+                padding: 8px;
+                min-height: 44px;
+            }
+
+            .question-list-item {
+                padding: 15px;
+                margin-bottom: 10px;
+            }
+
+            .question-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .edit-btn,
+            .delete-btn {
+                min-height: 44px;
+                min-width: 44px;
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .option-display {
+                padding: 8px;
+                font-size: 13px;
+            }
+
+            .student-item {
+                padding: 12px;
+                font-size: 13px;
+            }
+
+            .student-name {
+                font-size: 14px;
+            }
+
+            .student-details {
+                font-size: 12px;
+            }
+
+            .form-input {
+                padding: 10px;
+            }
+
+            .form-label {
+                font-size: 13px;
+            }
+
+            .save-btn {
+                padding: 10px 20px;
+                width: 100%;
+                min-height: 44px;
+            }
+
+            /* Exam Mobile */
+            .exam-card {
+                padding: 20px;
+                margin: 20px auto;
+                max-width: 100%;
+            }
+
+            .exam-header {
+                flex-direction: column;
+                gap: 15px;
+                font-size: 14px;
+            }
+
+            .question-text {
+                font-size: 18px;
+            }
+
+            .option {
+                padding: 12px 15px;
+                font-size: 15px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+
+            .exam-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .btn-nav {
+                padding: 12px;
+                min-height: 44px;
+                font-size: 14px;
+            }
+
+            /* Result Mobile */
+            .result-card {
+                padding: 30px 20px;
+                max-width: 100%;
+            }
+
+            .result-icon {
+                width: 100px;
+                height: 100px;
+                font-size: 50px;
+            }
+
+            .score-display {
+                font-size: 56px;
+            }
+
+            .grade-badge {
+                padding: 3px 10px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .logo {
+                width: 70px;
+                height: 70px;
+                font-size: 35px;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            input[type="tel"],
+            input[type="password"],
+            input[type="number"] {
+                padding: 10px 10px 10px 35px;
+                font-size: 16px;
+                border-radius: 10px;
+            }
+
+            .input-icon {
+                left: 10px;
+                font-size: 18px;
+            }
+
+            .btn {
+                padding: 11px;
+                font-size: 14px;
+                border-radius: 10px;
+            }
+
+            .text-link {
+                font-size: 13px;
+            }
+
+            /* Dashboard Ultra Mobile */
+            .navbar {
+                padding: 10px;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .nav-title {
+                font-size: 16px;
+                flex: 0 1 100%;
+            }
+
+            .nav-menu {
+                gap: 6px;
+                width: auto;
+                display: none;
+            }
+
+            .nav-item {
+                padding: 8px 10px;
+                font-size: 11px;
+                border-radius: 4px;
+                min-height: 36px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .navbar-actions {
+                gap: 6px;
+                width: 100%;
+                flex: 0 1 100%;
+            }
+
+            .navbar-actions button {
+                flex: 1;
+                min-width: 60px;
+                padding: 8px 10px;
+                font-size: 12px;
+                min-height: 36px;
+            }
+
+            .btn-logout {
+                min-height: 36px;
+                width: 100%;
+            }
+
+            .dashboard-content {
+                padding: 10px;
+                max-width: 100%;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-number {
+                font-size: 24px;
+            }
+
+            .stat-label {
+                font-size: 12px;
+            }
+
+            .section-card {
+                padding: 15px;
+                border-radius: 12px;
+            }
+
+            .section-title {
+                font-size: 16px;
+                margin-bottom: 15px;
+            }
+
+            .grades-table {
+                font-size: 12px;
+            }
+
+            .grades-table tr {
+                margin-bottom: 12px;
+                padding: 8px;
+            }
+
+            .grades-table td {
+                padding: 6px 0;
+                font-size: 12px;
+            }
+
+            .edit-btn,
+            .delete-btn {
+                min-width: 40px;
+                padding: 4px 8px;
+                font-size: 12px;
+            }
+
+            .question-list-item {
+                padding: 12px;
+                margin-bottom: 8px;
+            }
+
+            .question-header {
+                gap: 8px;
+            }
+
+            .correct-btn {
+                min-width: 40px;
+                min-height: 40px;
+                padding: 6px;
+                font-size: 12px;
+            }
+
+            .option-input-group {
+                gap: 6px;
+            }
+
+            .form-input {
+                padding: 8px;
+                font-size: 14px;
+            }
+
+            /* Exam Ultra Mobile */
+            .exam-container {
+                padding: 10px;
+            }
+
+            .exam-card {
+                padding: 15px;
+                margin: 15px auto;
+                border-radius: 15px;
+            }
+
+            .exam-header {
+                gap: 10px;
+                padding-bottom: 15px;
+                font-size: 12px;
+            }
+
+            .exam-header div {
+                font-size: 13px;
+            }
+
+            .question-text {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+
+            .option {
+                padding: 10px 12px;
+                margin-bottom: 12px;
+                font-size: 14px;
+            }
+
+            .btn-nav {
+                padding: 11px;
+                font-size: 13px;
+            }
+
+            /* Results Ultra Mobile */
+            .result-container {
+                padding: 10px;
+            }
+
+            .result-card {
+                padding: 20px 15px;
+            }
+
+            .result-icon {
+                width: 90px;
+                height: 90px;
+                font-size: 45px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                margin-bottom: 10px;
+            }
+
+            .score-display {
+                font-size: 48px;
+                margin: 15px 0;
+            }
+
+            .question-form {
+                gap: 12px;
+            }
+
+            .option-input-group {
+                gap: 6px;
+            }
+
+            .option-input {
+                font-size: 14px;
+            }
+
+            .correct-btn {
+                min-width: 42px;
+                padding: 6px;
+                font-size: 14px;
+            }
+
+            .question-list-item {
+                padding: 12px;
+                border-radius: 10px;
+            }
+
+            .question-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .delete-btn {
+                width: 100%;
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .grades-table {
+                font-size: 12px;
+            }
+
+            .grades-table th,
+            .grades-table td {
+                padding: 8px 5px;
+            }
+
+            .grade-badge {
+                padding: 2px 8px;
+                font-size: 11px;
+            }
+
+            .form-group {
+                margin-bottom: 15px;
+            }
+
+            .form-input {
+                padding: 9px;
+                font-size: 14px;
+            }
+
+            textarea {
+                min-height: 80px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .card {
+                padding: 15px 10px;
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .input-icon {
+                font-size: 16px;
+            }
+
+            .nav-item {
+                font-size: 11px;
+                padding: 8px;
+            }
+
+            .stat-number {
+                font-size: 20px;
+            }
+
+            .option {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+
+            .result-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+
+            .score-display {
+                font-size: 40px;
+            }
+        }
+
+        /* Landscape Mode Adjustments */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .card {
+                max-height: 95vh;
+                overflow-y: auto;
+            }
+
+            .exam-card {
+                max-height: 95vh;
+                overflow-y: auto;
+            }
+
+            h1 {
+                margin-bottom: 8px;
+            }
+
+            .input-group {
+                margin-bottom: 12px;
+            }
+
+            .btn {
+                padding: 10px;
+                margin-top: 8px;
+            }
+
+            .text-link {
+                margin-top: 10px;
+            }
+        }
+
+        /* Tablet Optimizations */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .dashboard-content {
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .exam-card {
+                max-width: 95%;
+            }
+
+            .option {
+                padding: 13px 18px;
+            }
+        }
+
+        /* High DPI / Retina Displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .card,
+            .section-card,
+            .exam-card,
+            .result-card {
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            }
+        }
+
+        /* Touch Device Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .option,
+            .nav-item,
+            .btn,
+            button {
+                min-height: 44px;
+                min-width: 44px;
+            }
+
+            .option {
+                padding: 16px 20px;
+            }
+
+            .btn-nav {
+                padding: 16px;
+            }
+        }
+
+        /* Accessibility - Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            .card {
+                background: white;
+                color: #333;
+            }
+
+            .input-group label {
+                color: #333;
+            }
+
+            input, textarea, select {
+                background-color: white;
+                color: #000000;
+                border-color: #e0e0e0;
+            }
+
+            input::placeholder {
+                color: #999;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Student Login -->
+    <div id="studentLogin" class="gradient-bg">
+        <div class="card">
+            <img src="IoD_.png" alt="Logo" class="logo">
+            <h1>Examination Portal</h1>
+            <p>Sign in to start your examination</p>
+            
+            <div class="input-group">
+                <label>Full Name</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="studentName" placeholder="Enter your full name">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">✉️</span>
+                    <input type="email" id="studentEmail" placeholder="Enter your email">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">📱</span>
+                    <input type="tel" id="studentPhone" placeholder="Enter your phone number" maxlength="10" inputmode="numeric">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Exam Code</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🔑</span>
+                    <input type="text" id="examCode" placeholder="Enter exam code">
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="handleStudentLogin()">Start Examination</button>
+            <div class="text-link" onclick="showAdminLogin()">Administrator Login</div>
+        </div>
+    </div>
+
+    <!-- Admin Login -->
+    <div id="adminLogin" class="gradient-bg admin-gradient hidden">
+        <div class="card">
+            <div class="logo admin-logo">🔒</div>
+            <h1>Admin Portal</h1>
+            <p>Authorized access only</p>
+            
+            <div class="input-group">
+                <label>Username</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="adminUsername" placeholder="Enter username">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="adminPassword" placeholder="Enter password">
+                    <span class="password-toggle" onclick="togglePassword()">👁️</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="handleAdminLogin()">Login to Dashboard</button>
+            <div class="text-link" onclick="showStudentLogin()">Back to Student Portal</div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="dashboard hidden">
+        <div class="navbar">
+            <div class="nav-title">Admin Dashboard</div>
+            <div class="nav-menu">
+                <div class="nav-item active" onclick="showDashboardTab('overview')">Overview</div>
+                <div class="nav-item" onclick="showDashboardTab('grades')">Grades</div>
+                <div class="nav-item" onclick="showDashboardTab('questions')">Questions</div>
+                <div class="nav-item" onclick="showDashboardTab('settings')">Settings</div>
+            </div>
+            <div class="navbar-actions">
+                <button onclick="showStudentLogin()">🏠 Home</button>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- Overview Tab -->
+            <div id="overviewTab" class="tab-content">
+                <div class="stats-grid">
+                    <div class="stat-card today-stats">
+                        <div class="stat-number" id="todayCount">0</div>
+                        <div class="stat-label">Students Participated Today</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalStudents">0</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalQuestions">0</div>
+                        <div class="stat-label">Total Questions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="avgScore">0%</div>
+                        <div class="stat-label">Average Score</div>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div class="section-title" style="margin-bottom: 0;">📊 Recent Student Activity</div>
+                        <button class="btn btn-primary" style="padding: 10px 20px; width: auto; background: #e74c3c;" onclick="clearActivity()">🗑️ Clear All Activity</button>
+                    </div>
+                    <div id="studentsList"></div>
+                </div>
+            </div>
+
+            <!-- Grades Tab -->
+            <div id="gradesTab" class="tab-content hidden">
+                <div class="section-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px;">
+                        <div class="section-title" style="margin-bottom: 0;">📈 Student Grades & Performance</div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-primary" style="padding: 10px 20px; width: auto;" onclick="refreshGrades()">🔄 Refresh</button>
+                            <button class="btn btn-primary" style="padding: 10px 20px; width: auto;" onclick="exportToExcel()">📥 Export to Excel</button>
+                            <button class="btn btn-primary" style="padding: 10px 20px; width: auto; background: #e74c3c;" onclick="clearGrades()">🗑️ Clear All Grades</button>
+                        </div>
+                    </div>
+                    <table class="grades-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Score</th>
+                                <th>Percentage</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gradesTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 40px; color: #999;">
+                                    No grades available yet
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Questions Tab -->
+            <div id="questionsTab" class="tab-content hidden">
+                <div class="section-card">
+                    <div class="section-title">➕ Add New Question</div>
+                    <div class="question-form">
+                        <div class="input-group">
+                            <label>Question</label>
+                            <textarea id="newQuestion" class="form-input" placeholder="Enter question text" style="min-height: 100px; resize: vertical; color: #000000;"></textarea>
+                        </div>
+                        
+                        <div class="option-input-group">
+                            <input type="text" id="option1" class="form-input option-input" placeholder="Option 1">
+                            <button class="correct-btn" id="correctBtn1" onclick="setCorrectAnswer(0)">✓</button>
+                        </div>
+                        
+                        <div class="option-input-group">
+                            <input type="text" id="option2" class="form-input option-input" placeholder="Option 2">
+                            <button class="correct-btn" id="correctBtn2" onclick="setCorrectAnswer(1)">✓</button>
+                        </div>
+                        
+                        <div class="option-input-group">
+                            <input type="text" id="option3" class="form-input option-input" placeholder="Option 3">
+                            <button class="correct-btn" id="correctBtn3" onclick="setCorrectAnswer(2)">✓</button>
+                        </div>
+                        
+                        <div class="option-input-group">
+                            <input type="text" id="option4" class="form-input option-input" placeholder="Option 4">
+                            <button class="correct-btn" id="correctBtn4" onclick="setCorrectAnswer(3)">✓</button>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="addQuestion()">Add Question</button>
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div class="section-title" style="margin-bottom: 0;">📝 Existing Questions</div>
+                        <button class="btn btn-primary" style="padding: 10px 20px; width: auto; background: #e74c3c;" onclick="clearQuestions()">🗑️ Clear All Questions</button>
+                    </div>
+                    <div id="questionsList"></div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settingsTab" class="tab-content hidden">
+                <div class="section-card">
+                    <div class="section-title">⚙️ Examination Settings</div>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label class="form-label">Current Exam Code</label>
+                            <input type="text" id="currentExamCode" class="form-input" value="EXAM2026">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Exam Duration (minutes)</label>
+                            <input type="number" id="examDuration" class="form-input" value="60">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Passing Score (%)</label>
+                            <input type="number" id="passingScore" class="form-input" value="50">
+                        </div>
+                        <button class="save-btn" onclick="saveSettings()">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam Page -->
+    <div id="examPage" class="exam-container hidden">
+        <div class="exam-card">
+            <div class="exam-header">
+                <div>
+                    <strong>Question <span id="currentQ">1</span> of <span id="totalQ">0</span></strong>
+                </div>
+                <div style="display: flex; gap: 20px; align-items: center;">
+                    <div>
+                        <strong><span id="answeredCount">0</span> Answered</strong>
+                    </div>
+                    <div style="background: #f0f0f0; padding: 10px 15px; border-radius: 8px; font-weight: bold; color: #d32f2f;">
+                        ⏱️ <span id="timerDisplay">00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-text" id="questionText"></div>
+            
+            <div id="optionsContainer"></div>
+
+            <div class="exam-nav">
+                <button class="btn-nav btn-secondary" id="prevBtn" onclick="previousQuestion()">Previous</button>
+                <button class="btn-nav btn-primary" id="nextBtn" onclick="nextQuestion()">Next Question</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Page -->
+    <div id="resultsPage" class="result-container hidden">
+        <div class="result-card">
+            <div class="result-icon">✓</div>
+            <h1>Exam Completed!</h1>
+            <p>Congratulations <span id="resultName"></span></p>
+            
+            <div class="score-display" id="scoreDisplay">0%</div>
+            <p style="color: #666; margin-bottom: 30px;">Your Score</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+                    <div style="font-size: 28px; font-weight: bold; color: #333;" id="correctAnswers">0</div>
+                    <div style="color: #666; font-size: 14px;">Correct Answers</div>
+                </div>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 12px;">
+                    <div style="font-size: 28px; font-weight: bold; color: #333;" id="totalQuestions2">0</div>
+                    <div style="color: #666; font-size: 14px;">Total Questions</div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="backToHome()">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const API_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'admin123'
+        };
+
+        // Global Variables
+        let currentStudent = {};
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let studentAnswers = {};
+        let correctAnswerIndex = 0;
+        let demoStudents = [];
+        let demoGrades = [];
+        let examSettings = {
+            code: 'EXAM2026',
+            duration: 60,
+            passingScore: 50
+        };
+        let timerInterval = null;
+        let remainingTime = 0;
+
+        // =======================
+        // MAIN UI FUNCTIONS
+        // =======================
+
+        function showStudentLogin() {
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('adminLogin').classList.add('hidden');
+            document.getElementById('studentLogin').classList.remove('hidden');
+            clearLoginForms();
+        }
+
+        function showAdminLogin() {
+            document.getElementById('studentLogin').classList.add('hidden');
+            document.getElementById('adminLogin').classList.remove('hidden');
+            document.getElementById('adminUsername').value = '';
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function togglePassword() {
+            const input = document.getElementById('adminPassword');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function clearLoginForms() {
+            document.getElementById('studentName').value = '';
+            document.getElementById('studentEmail').value = '';
+            document.getElementById('studentPhone').value = '';
+            document.getElementById('examCode').value = '';
+        }
+
+        // =======================
+        // STUDENT LOGIN & EXAM
+        // =======================
+
+        function handleStudentLogin() {
+            const name = document.getElementById('studentName').value.trim();
+            const email = document.getElementById('studentEmail').value.trim();
+            const phone = document.getElementById('studentPhone').value.trim();
+            const code = document.getElementById('examCode').value.trim();
+
+            if (!name || !email || !phone || !code) {
+                alert('❌ Please fill all fields');
+                return;
+            }
+
+            // Validate email format
+            if (!validateEmail(email)) {
+                alert('❌ Please enter a valid email address (e.g., user@example.com)');
+                return;
+            }
+
+            // Validate phone number format
+            if (!validatePhoneNumber(phone)) {
+                alert('❌ Phone number must be exactly 10 digits and start with 0 (e.g., 0123456789)');
+                return;
+            }
+
+            // Check if phone number already exists (Primary Key)
+            if (isPhoneDuplicate(phone)) {
+                alert('❌ This phone number is already registered. Please use a different phone number.');
+                return;
+            }
+
+            if (code !== examSettings.code) {
+                alert('❌ Invalid exam code!');
+                return;
+            }
+
+            currentStudent = { 
+                name, 
+                email, 
+                phone, 
+                code, 
+                loginTime: new Date().toLocaleString(),
+                loginDate: new Date().toDateString()
+            };
+            
+            demoStudents.push(currentStudent);
+            localStorage.setItem('studentsList', JSON.stringify(demoStudents));
+            loadQuestions();
+            
+            document.getElementById('studentLogin').classList.add('hidden');
+            document.getElementById('examPage').classList.remove('hidden');
+        }
+
+        function validateEmail(email) {
+            // Standard email validation regex
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function validatePhoneNumber(phone) {
+            // Check if phone is exactly 10 digits and starts with 0
+            const phoneRegex = /^0\d{9}$/;
+            return phoneRegex.test(phone);
+        }
+
+        function isPhoneDuplicate(phone) {
+            // Check if phone number exists in current students
+            const isDuplicate = demoStudents.some(student => student.phone === phone);
+            
+            // Also check in grades history
+            if (!isDuplicate) {
+                return demoGrades.some(grade => grade.phone === phone);
+            }
+            
+            return isDuplicate;
+        }
+
+        function loadQuestions() {
+            studentAnswers = {};
+            
+            // Load from localStorage or use demo questions
+            const saved = localStorage.getItem('examQuestions');
+            if (saved) {
+                questions = JSON.parse(saved);
+            } else {
+                questions = getDemoQuestions();
+            }
+
+            if (questions.length === 0) {
+                alert('⚠️ No questions available. Please ask administrator to add questions.');
+                backToHome();
+                return;
+            }
+
+            displayQuestion();
+            document.getElementById('totalQ').textContent = questions.length;
+            
+            // Start the timer
+            startTimer();
+        }
+
+        function startTimer() {
+            // Clear any existing timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            // Get duration from settings
+            const saved = localStorage.getItem('examSettings');
+            if (saved) {
+                examSettings = JSON.parse(saved);
+            }
+            
+            remainingTime = examSettings.duration * 60; // Convert minutes to seconds
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                remainingTime--;
+                updateTimerDisplay();
+                
+                if (remainingTime <= 0) {
+                    clearInterval(timerInterval);
+                    alert('⏱️ Time is up! Submitting your exam...');
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(remainingTime / 60);
+            const seconds = remainingTime % 60;
+            const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('timerDisplay').textContent = display;
+            
+            // Change color when time is running out
+            const timerElement = document.getElementById('timerDisplay').parentElement;
+            if (remainingTime <= 300) { // 5 minutes or less
+                timerElement.style.background = '#ffebee';
+                timerElement.style.color = '#d32f2f';
+            } else {
+                timerElement.style.background = '#f0f0f0';
+                timerElement.style.color = '#d32f2f';
+            }
+        }
+
+        function displayQuestion() {
+            if (questions.length === 0) return;
+
+            const q = questions[currentQuestionIndex];
+            document.getElementById('currentQ').textContent = currentQuestionIndex + 1;
+            document.getElementById('questionText').textContent = q.question;
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            q.options.forEach((option, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                if (studentAnswers[currentQuestionIndex] === idx) {
+                    div.classList.add('selected');
+                }
+                div.textContent = option;
+                div.onclick = () => selectOption(idx);
+                container.appendChild(div);
+            });
+
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            document.getElementById('nextBtn').textContent = 
+                currentQuestionIndex === questions.length - 1 ? 'Submit Exam' : 'Next Question';
+
+            updateAnswerCount();
+        }
+
+        function selectOption(idx) {
+            studentAnswers[currentQuestionIndex] = idx;
+            displayQuestion();
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion();
+            } else {
+                submitExam();
+            }
+        }
+
+        function updateAnswerCount() {
+            const answered = Object.keys(studentAnswers).length;
+            document.getElementById('answeredCount').textContent = answered;
+        }
+
+        function submitExam() {
+            // Stop the timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            let correct = 0;
+            questions.forEach((q, idx) => {
+                if (studentAnswers[idx] === q.correct) {
+                    correct++;
+                }
+            });
+
+            const percentage = Math.round((correct / questions.length) * 100);
+            
+            const grade = {
+                name: currentStudent.name,
+                email: currentStudent.email,
+                phone: currentStudent.phone,
+                score: correct,
+                total: questions.length,
+                percentage: percentage,
+                timestamp: new Date().toLocaleString()
+            };
+
+            demoGrades.push(grade);
+            localStorage.setItem('studentGrades', JSON.stringify(demoGrades));
+
+            showResults(correct, questions.length, percentage);
+        }
+
+        function showResults(correct, total, percentage) {
+            document.getElementById('examPage').classList.add('hidden');
+            document.getElementById('resultsPage').classList.remove('hidden');
+            document.getElementById('resultName').textContent = currentStudent.name;
+            document.getElementById('correctAnswers').textContent = correct;
+            document.getElementById('totalQuestions2').textContent = total;
+            document.getElementById('scoreDisplay').textContent = percentage + '%';
+        }
+
+        function backToHome() {
+            document.getElementById('resultsPage').classList.add('hidden');
+            document.getElementById('examPage').classList.add('hidden');
+            document.getElementById('studentLogin').classList.remove('hidden');
+            clearLoginForms();
+            currentQuestionIndex = 0;
+            studentAnswers = {};
+            document.getElementById('studentName').focus();
+        }
+
+        // =======================
+        // ADMIN FUNCTIONS
+        // =======================
+
+        function handleAdminLogin() {
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value.trim();
+
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                document.getElementById('adminLogin').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                document.getElementById('currentExamCode').value = examSettings.code;
+                loadDashboardData();
+            } else {
+                alert('❌ Invalid credentials!');
+            }
+        }
+
+        function showDashboardTab(tab) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+
+            event.target.classList.add('active');
+
+            if (tab === 'overview') {
+                document.getElementById('overviewTab').classList.remove('hidden');
+                loadDashboardData();
+            } else if (tab === 'grades') {
+                document.getElementById('gradesTab').classList.remove('hidden');
+                loadGrades();
+            } else if (tab === 'questions') {
+                document.getElementById('questionsTab').classList.remove('hidden');
+                displayQuestions();
+            } else if (tab === 'settings') {
+                document.getElementById('settingsTab').classList.remove('hidden');
+            }
+        }
+
+        function loadDashboardData() {
+            const today = new Date().toDateString();
+            const todayStudents = demoStudents.filter(s => s.loginDate === today);
+
+            document.getElementById('todayCount').textContent = todayStudents.length;
+            document.getElementById('totalStudents').textContent = demoStudents.length;
+            document.getElementById('totalQuestions').textContent = questions.length;
+
+            if (demoGrades.length > 0) {
+                const avgScore = demoGrades.reduce((sum, g) => sum + g.percentage, 0) / demoGrades.length;
+                document.getElementById('avgScore').textContent = avgScore.toFixed(1) + '%';
+            }
+
+            const studentsList = document.getElementById('studentsList');
+            if (demoStudents.length === 0) {
+                studentsList.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No students logged in yet</p>';
+            } else {
+                studentsList.innerHTML = demoStudents.map(s => `
+                    <div class="student-item">
+                        <div class="student-name">👤 ${s.name}</div>
+                        <div class="student-details">📧 ${s.email} | 📱 ${s.phone}</div>
+                        <div class="student-details">⏰ ${s.loginTime}</div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadGrades() {
+            const saved = localStorage.getItem('studentGrades');
+            if (saved) {
+                demoGrades = JSON.parse(saved);
+            }
+
+            const tbody = document.getElementById('gradesTableBody');
+            if (demoGrades.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: #999;">No grades available yet</td></tr>';
+            } else {
+                tbody.innerHTML = demoGrades.map(g => {
+                    let gradeBadge = '';
+                    if (g.percentage >= 80) {
+                        gradeBadge = '<span class="grade-badge grade-excellent">Excellent</span>';
+                    } else if (g.percentage >= 70) {
+                        gradeBadge = '<span class="grade-badge grade-good">Good</span>';
+                    } else if (g.percentage >= 50) {
+                        gradeBadge = '<span class="grade-badge grade-fair">Fair</span>';
+                    } else {
+                        gradeBadge = '<span class="grade-badge grade-poor">Poor</span>';
+                    }
+
+                    return `
+                        <tr>
+                            <td>${g.name}</td>
+                            <td>${g.email}</td>
+                            <td>${g.phone}</td>
+                            <td>${g.score}/${g.total}</td>
+                            <td><strong>${g.percentage}%</strong></td>
+                            <td>${gradeBadge}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+            
+            // Update stats after loading grades
+            if (demoGrades.length > 0) {
+                const avgScore = demoGrades.reduce((sum, g) => sum + g.percentage, 0) / demoGrades.length;
+                document.getElementById('avgScore').textContent = avgScore.toFixed(1) + '%';
+            }
+        }
+
+        function refreshGrades() {
+            loadGrades();
+            alert('✓ Grades refreshed!');
+        }
+
+        function clearActivity() {
+            if (confirm('Are you sure you want to clear all student activity? This cannot be undone.')) {
+                demoStudents = [];
+                localStorage.setItem('studentsList', JSON.stringify(demoStudents));
+                loadDashboardData();
+                alert('✓ All student activity has been cleared!');
+            }
+        }
+
+        function clearGrades() {
+            if (confirm('Are you sure you want to clear all student grades? This cannot be undone.')) {
+                demoGrades = [];
+                localStorage.setItem('studentGrades', JSON.stringify(demoGrades));
+                loadGrades();
+                document.getElementById('avgScore').textContent = '0%';
+                alert('✓ All student grades have been cleared!');
+            }
+        }
+
+        function clearQuestions() {
+            if (confirm('Are you sure you want to clear all questions? This cannot be undone.')) {
+                questions = [];
+                localStorage.setItem('examQuestions', JSON.stringify(questions));
+                displayQuestions();
+                document.getElementById('totalQuestions').textContent = '0';
+                alert('✓ All questions have been cleared!');
+            }
+        }
+
+        function setCorrectAnswer(idx) {
+            correctAnswerIndex = idx;
+            document.querySelectorAll('.correct-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('correctBtn' + (idx + 1)).classList.add('active');
+        }
+
+        let currentEditingIndex = null;
+
+        function addQuestion() {
+            const question = document.getElementById('newQuestion').value.trim();
+            const opts = [
+                document.getElementById('option1').value.trim(),
+                document.getElementById('option2').value.trim(),
+                document.getElementById('option3').value.trim(),
+                document.getElementById('option4').value.trim()
+            ];
+
+            if (!question) {
+                alert('❌ Please enter question text');
+                return;
+            }
+
+            if (opts.some(o => !o)) {
+                alert('❌ Please fill all options');
+                return;
+            }
+
+            if (correctAnswerIndex === null || correctAnswerIndex === undefined) {
+                alert('❌ Please select correct answer');
+                return;
+            }
+
+            const newQ = {
+                question,
+                options: opts,
+                correct: correctAnswerIndex
+            };
+
+            // Check if editing or adding
+            if (currentEditingIndex !== null) {
+                questions[currentEditingIndex] = newQ;
+                alert('✓ Question updated successfully!');
+                currentEditingIndex = null;
+            } else {
+                questions.push(newQ);
+                alert('✓ Question added successfully!');
+            }
+
+            localStorage.setItem('examQuestions', JSON.stringify(questions));
+
+            // Clear form
+            document.getElementById('newQuestion').value = '';
+            document.getElementById('option1').value = '';
+            document.getElementById('option2').value = '';
+            document.getElementById('option3').value = '';
+            document.getElementById('option4').value = '';
+            correctAnswerIndex = 0;
+            document.querySelectorAll('.correct-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Reset button text
+            const addBtn = document.querySelector('.question-form .btn-primary');
+            addBtn.textContent = 'Add Question';
+
+            document.getElementById('totalQuestions').textContent = questions.length;
+            displayQuestions();
+        }
+
+        function displayQuestions() {
+            const saved = localStorage.getItem('examQuestions');
+            if (saved) {
+                questions = JSON.parse(saved);
+            }
+
+            const container = document.getElementById('questionsList');
+            if (questions.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No questions added yet</p>';
+            } else {
+                container.innerHTML = questions.map((q, idx) => `
+                    <div class="question-list-item">
+                        <div class="question-header">
+                            <div>
+                                <strong>Q${idx + 1}: ${q.question}</strong>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="edit-btn" onclick="editQuestion(${idx})">Edit</button>
+                                <button class="delete-btn" onclick="deleteQuestion(${idx})">Delete</button>
+                            </div>
+                        </div>
+                        <div class="options-grid">
+                            ${q.options.map((opt, optIdx) => `
+                                <div class="option-display ${optIdx === q.correct ? 'correct' : ''}">
+                                    ${optIdx === q.correct ? '✓ ' : ''}${opt}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function deleteQuestion(idx) {
+            if (confirm('Are you sure you want to delete this question?')) {
+                questions.splice(idx, 1);
+                localStorage.setItem('examQuestions', JSON.stringify(questions));
+                displayQuestions();
+                document.getElementById('totalQuestions').textContent = questions.length;
+            }
+        }
+
+        function editQuestion(idx) {
+            const q = questions[idx];
+            document.getElementById('newQuestion').value = q.question;
+            document.getElementById('option1').value = q.options[0];
+            document.getElementById('option2').value = q.options[1];
+            document.getElementById('option3').value = q.options[2];
+            document.getElementById('option4').value = q.options[3];
+            
+            // Reset correct answer buttons
+            document.getElementById('correctBtn1').classList.remove('active');
+            document.getElementById('correctBtn2').classList.remove('active');
+            document.getElementById('correctBtn3').classList.remove('active');
+            document.getElementById('correctBtn4').classList.remove('active');
+            document.getElementById('correctBtn' + (q.correct + 1)).classList.add('active');
+            
+            correctAnswerIndex = q.correct;
+            currentEditingIndex = idx;
+            
+            // Change button text to indicate editing
+            const addBtn = document.querySelector('.question-form .btn-primary');
+            addBtn.textContent = 'Update Question';
+            
+            // Scroll to form
+            document.querySelector('.question-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function saveSettings() {
+            const code = document.getElementById('currentExamCode').value.trim();
+            const duration = parseInt(document.getElementById('examDuration').value);
+            const passing = parseInt(document.getElementById('passingScore').value);
+
+            if (!code) {
+                alert('❌ Exam code is required');
+                return;
+            }
+
+            examSettings = { code, duration, passing };
+            localStorage.setItem('examSettings', JSON.stringify(examSettings));
+            alert('✓ Settings saved successfully!');
+        }
+
+        function exportToExcel() {
+            const saved = localStorage.getItem('studentGrades');
+            if (!saved) {
+                alert('❌ No grades to export yet');
+                return;
+            }
+
+            const grades = JSON.parse(saved);
+            
+            if (grades.length === 0) {
+                alert('❌ No grades to export yet');
+                return;
+            }
+
+            // Create CSV content
+            let csvContent = 'Name,Email,Phone,Score,Total Questions,Percentage,Date\n';
+            
+            grades.forEach(grade => {
+                const percentage = (grade.score / grade.total * 100).toFixed(2);
+                
+                // Escape quotes in fields
+                const name = `"${grade.name.replace(/"/g, '""')}"`;
+                const email = `"${grade.email.replace(/"/g, '""')}"`;
+                const phone = `"${grade.phone.replace(/"/g, '""')}"`;
+                const timestamp = `"${grade.timestamp.replace(/"/g, '""')}"`;
+                
+                csvContent += `${name},${email},${phone},${grade.score},${grade.total},${percentage}%,${timestamp}\n`;
+            });
+
+            // Create blob and download
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', `exam_grades_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert('✓ Grades exported successfully!');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout? You will need to log in again to access the admin dashboard.')) {
+                document.getElementById('adminDashboard').classList.add('hidden');
+                document.getElementById('adminLogin').classList.remove('hidden');
+                document.getElementById('adminUsername').value = '';
+                document.getElementById('adminPassword').value = '';
+                alert('✓ You have been logged out successfully!');
+            }
+        }
+
+        // =======================
+        // DEMO DATA
+        // =======================
+
+        function getDemoQuestions() {
+            return [
+                {
+                    question: "What is the capital of France?",
+                    options: ["Paris", "Lyon", "Marseille", "Nice"],
+                    correct: 0
+                },
+                {
+                    question: "Which planet is closest to the Sun?",
+                    options: ["Venus", "Mercury", "Earth", "Mars"],
+                    correct: 1
+                },
+                {
+                    question: "What is 2 + 2?",
+                    options: ["3", "4", "5", "6"],
+                    correct: 1
+                },
+                {
+                    question: "What is the largest ocean?",
+                    options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+                    correct: 3
+                },
+                {
+                    question: "Who wrote Romeo and Juliet?",
+                    options: ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"],
+                    correct: 1
+                }
+            ];
+        }
+
+        // =======================
+        // INITIALIZATION
+        // =======================
+
+        window.addEventListener('DOMContentLoaded', function() {
+            // Load saved data from localStorage
+            const savedStudents = localStorage.getItem('studentsList');
+            if (savedStudents) {
+                demoStudents = JSON.parse(savedStudents);
+            }
+
+            const saved = localStorage.getItem('examQuestions');
+            if (saved) {
+                questions = JSON.parse(saved);
+            }
+
+            const savedGrades = localStorage.getItem('studentGrades');
+            if (savedGrades) {
+                demoGrades = JSON.parse(savedGrades);
+            }
+
+            const savedSettings = localStorage.getItem('examSettings');
+            if (savedSettings) {
+                examSettings = JSON.parse(savedSettings);
+            }
+
+            // Prevent right-click on exam questions
+            document.addEventListener('contextmenu', (e) => {
+                const examContainer = document.getElementById('examPage');
+                if (!examContainer.classList.contains('hidden')) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+
+            // Auto-focus on first input
+            document.getElementById('studentName').focus();
+        });
+
+        // Prevent selection on exam page
+        document.addEventListener('selectstart', (e) => {
+            const examContainer = document.getElementById('examPage');
+            if (!examContainer.classList.contains('hidden')) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>
